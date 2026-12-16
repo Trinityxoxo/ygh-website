@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>YGH — Admin Handbook</title>
+<style>
+  :root{
+    --green:#0e7b43; --green-bright:#19a55c; --green-pale:#d7efe1;
+    --ink:#10231a; --paper:#f6faf7; --sun:#f5b83d; --grey:#5b6f64;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);}
+  header{text-align:center;padding:36px 20px 10px;}
+  header .kicker{text-transform:uppercase;letter-spacing:.25em;font-size:12px;font-weight:700;color:var(--green);}
+  header h1{font-size:clamp(26px,4.2vw,42px);font-weight:800;margin-top:6px;letter-spacing:-.02em;}
+  header p{color:var(--grey);margin-top:8px;font-size:15px;max-width:640px;margin-left:auto;margin-right:auto;}
+  .section{max-width:900px;margin:26px auto;padding:0 20px;}
+  .card{background:#fff;border:1px solid #e2ece6;border-radius:16px;padding:26px 28px;box-shadow:0 8px 30px rgba(16,35,26,.06);}
+  h2{font-size:22px;font-weight:800;margin-bottom:10px;}
+  h2 .n{color:var(--green);margin-right:8px;}
+  .card p{font-size:15px;line-height:1.6;margin-bottom:10px;}
+  .card ul{list-style:none;margin-top:4px;}
+  .card li{padding:7px 0 7px 26px;position:relative;font-size:14.5px;line-height:1.5;}
+  .card li::before{content:"✓";position:absolute;left:2px;top:7px;color:var(--green-bright);font-weight:800;}
+  .vision-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px;}
+  .vcol{border:1px solid #e2ece6;border-radius:14px;padding:18px;}
+  .vcol h3{font-size:15px;font-weight:800;margin-bottom:8px;}
+  .vcol.were h3{color:var(--grey);} .vcol.now h3{color:var(--green);} .vcol.next h3{color:#8a6410;}
+  .vcol ul{list-style:none;} .vcol li{padding:5px 0 5px 18px;font-size:13.5px;position:relative;line-height:1.45;}
+  .vcol li::before{content:"·";position:absolute;left:4px;top:5px;font-weight:800;color:var(--green-bright);}
+  .vcol.were li::before{color:#9aa8a0;} .vcol.next li::before{color:var(--sun);}
+  .loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px;}
+  .step{background:#fff;border:1px solid #e2ece6;border-radius:14px;padding:16px 12px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;}
+  .step:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(16,35,26,.10);}
+  .step.active{border-color:var(--green);box-shadow:0 0 0 3px var(--green-pale);}
+  .step .num{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;}
+  .step .icon{font-size:24px;display:block;margin-bottom:6px;}
+  .step b{display:block;font-size:13.5px;line-height:1.3;}
+  .detail{margin-top:16px;background:var(--green-pale);border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:16px 18px;}
+  .detail h3{font-size:16px;font-weight:800;margin-bottom:6px;}
+  .detail ul{list-style:none;} .detail li{padding:5px 0 5px 22px;position:relative;font-size:14px;line-height:1.5;}
+  .detail li::before{content:"→";position:absolute;left:0;top:5px;color:var(--green);font-weight:800;}
+  .values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px;}
+  .value{background:var(--ink);color:#fff;border-radius:14px;padding:18px 16px;}
+  .value .vnum{color:var(--sun);font-weight:800;font-size:12px;letter-spacing:.15em;}
+  .value b{display:block;font-size:15px;margin:5px 0 7px;}
+  .value span{display:block;color:#b9cdc2;font-size:12.5px;line-height:1.5;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+  .chip{background:var(--green-pale);color:var(--green);border:1px solid #b9dcc8;font-weight:700;font-size:13.5px;padding:9px 18px;border-radius:999px;}
+  .quote{margin-top:14px;padding:14px 16px;background:var(--green-pale);border-left:4px solid var(--green);border-radius:0 10px 10px 0;font-style:italic;font-weight:600;font-size:15px;}
+  .crew-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px;}
+  .member{border:1px solid #e2ece6;border-radius:14px;padding:14px;text-align:center;}
+  .member .avatar{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin:0 auto 8px;}
+  .member b{display:block;font-size:14.5px;} .member span{display:block;color:var(--grey);font-size:12px;margin-top:3px;line-height:1.35;}
+  footer{text-align:center;padding:28px 20px 46px;}
+  footer .mantra{display:inline-block;background:var(--green);color:#fff;font-size:clamp(15px,2.2vw,20px);font-weight:800;padding:15px 28px;border-radius:999px;}
+  footer .small{color:var(--grey);font-size:12.5px;margin-top:14px;line-height:1.6;}
+  a.sunlink{color:var(--green);font-weight:700;}
+  .card h3{font-size:15.5px;font-weight:800;margin:16px 0 4px;color:var(--green);}
+  .lesson-note{color:var(--grey);font-size:13.5px;}
+  /* 16 Dec 2026: one section per page, nothing split across pages (Adam). */
+  .blk{break-inside:avoid;page-break-inside:avoid;}
+  .card h3{break-after:avoid;page-break-after:avoid;}
+  @media (min-width:720px){.cols{display:flex;gap:34px;align-items:flex-start;} .col{flex:1 1 0;min-width:0;} .col>.blk:first-child h3{margin-top:10px;}}
+  /* 16 Dec 2026: small logo on each page + green page border (Adam). */
+  .card{position:relative;}
+  .pglogo{position:absolute;top:14px;right:18px;width:54px;height:54px;object-fit:contain;}
+  .pgframe{display:none;}
+  @page{size:A4;margin:5mm;}
+  @media print{
+    body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    header{padding:4px 20px 0;} header h1{font-size:30px;} header p{font-size:13.5px;margin-top:4px;}
+    .section{margin:0 auto;padding:0 6px;max-width:none;break-before:page;page-break-before:always;break-inside:avoid;page-break-inside:avoid;}
+    .section.sec1,.section.mappage{break-before:auto;page-break-before:auto;margin-top:12px;}
+    .lastpage{break-before:page;page-break-before:always;break-inside:avoid;page-break-inside:avoid;}
+    .mappage{margin-top:0!important;}
+    .sec7 .card{padding:16px 24px;} .sec7 .card li{padding:3.5px 0 3.5px 24px;font-size:13px;line-height:1.38;} .sec7 .card li::before{top:3.5px;} .sec7 .card h3{margin:9px 0 1px;}
+    .card{box-shadow:none;padding:20px 24px;break-inside:avoid;page-break-inside:avoid;}
+    .cols{display:flex;gap:30px;align-items:flex-start;} .col{flex:1 1 0;min-width:0;}
+    .card li{padding:5px 0 5px 24px;font-size:13.5px;line-height:1.42;} .card li::before{top:5px;}
+    .card h3{margin:12px 0 2px;}
+    .mappage img{max-width:100%!important;width:auto!important;max-height:178mm;}
+    footer{padding:18px 20px 0;break-inside:avoid;page-break-inside:avoid;}
+    .pgframe{display:block;position:fixed;top:0;left:0;right:0;bottom:0;border:2.2mm solid var(--green);border-radius:4mm;pointer-events:none;z-index:9;}
+    header{padding-top:9mm!important;}
+    .section{padding:7mm 7mm 0!important;}
+    .section.sec1{padding-top:0!important;}
+    .pglogo{width:62px;height:62px;top:10px;right:14px;}
+  }
+</style>
+</head>
+<body>
+<div class="pgframe"></div>
+
+<header>
+  <div class="kicker">Yorkshire Green Heating</div>
+  <h1>Admin Handbook</h1>
+  <p>How the office runs. Follow it to the letter, every day — and every customer is looked after, every engineer has a clean day, and nobody is left guessing.</p>
+</header>
+
+<div class="section sec1"><div class="card"><img class="pglogo" src="images/ygh-logo.png" alt="Yorkshire Green Heating logo">
+  <!-- SECTION 1 approved 14 Dec 2026; lines merged (no rule cut) 16 Dec on Adam's 'condense it a little'. Do not reword without his say. -->
+  <h2><span class="n">1.</span>Why we're here</h2>
+  <ul>
+    <li>We change people's lives through their home.</li>
+    <li>You are the first voice a customer hears.</li>
+    <li>Attention to detail: read everything, miss nothing.</li>
+  </ul>
+  <div class="cols">
+  <div class="col">
+  <div class="blk">
+  <h3>Heard and seen</h3>
+  <ul>
+    <li>Every customer must feel listened to.</li>
+    <li>Read the whole job before you call.</li>
+    <li>Short on time? Ask the AI to profile the customer.</li>
+    <li>Fit the call and the quote to that person.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Their money, our promise</h3>
+  <ul>
+    <li>Once we take their money, we deliver exactly what we said.</li>
+    <li>Customers often pay £4,000 to £5,000 — more than many people earn in a month.</li>
+    <li>Some pay it off monthly.</li>
+    <li>A bathroom stays in their home 8 to 10 years.</li>
+    <li>Know what was quoted. Know the customer.</li>
+    <li>Do the job right. Do right by the customer.</li>
+  </ul>
+  </div>
+  </div>
+  <div class="col">
+  <div class="blk">
+  <h3>One standard for everyone</h3>
+  <ul>
+    <li>Everyone follows this handbook the same way.</li>
+    <li>No short cuts, no exceptions.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Work down the list</h3>
+  <ul>
+    <li>Checklists in order, every item, every shift.</li>
+    <li>Can't do an item? Tell Adam. Don't skip it.</li>
+  </ul>
+  </div>
+  </div>
+  </div>
+  <!-- PENDING: separate BATHROOMS section still to be written (Adam 14 Dec 09:58: flagship, own section later). -->
+</div></div>
+
+<div class="section sec2"><div class="card"><img class="pglogo" src="images/ygh-logo.png" alt="Yorkshire Green Heating logo">
+  <!-- SECTION 2 approved 14 Dec 2026; lines merged 16 Dec. Do not reword without his say. -->
+  <h2><span class="n">2.</span>Morning checklist</h2>
+  <ul>
+    <li>Say good morning in the engineers' WhatsApp group.</li>
+    <li>It prompts anyone with a problem to say so — no need to ask one by one.</li>
+  </ul>
+  <div class="cols">
+  <div class="col">
+  <div class="blk">
+  <h3>Stand by</h3>
+  <ul>
+    <li>Stay on standby for the engineers.</li>
+    <li>Job problems, parts collection, anything that crops up.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Overnight</h3>
+  <ul>
+    <li>Reply to anything that came in overnight: calls, texts, emails, notifications.</li>
+    <li>Check the ServiceM8 inbox for new enquiries.</li>
+  </ul>
+  </div>
+  </div>
+  <div class="col">
+  <div class="blk">
+  <h3>9 o'clock</h3>
+  <ul>
+    <li>Glance at every engineer's diary: on the way to, or at, their first job.</li>
+    <li>Not clocked on? Message them to clock on.</li>
+    <li>No reply? Ring to check they're OK.</li>
+  </ul>
+  </div>
+  </div>
+  </div>
+</div></div>
+
+<div class="section sec3"><div class="card"><img class="pglogo" src="images/ygh-logo.png" alt="Yorkshire Green Heating logo">
+  <!-- SECTION 3 approved 15 Dec 2026; lines merged 16 Dec. Do not reword without his say. -->
+  <h2><span class="n">3.</span>Booking and scheduling</h2>
+  <ul>
+    <li>Check first. Book second. Details matter.</li>
+  </ul>
+  <div class="cols">
+  <div class="col">
+  <div class="blk">
+  <h3>Job comes in</h3>
+  <ul>
+    <li>Checkatrade jobs are created automatically, with the team tagged.</li>
+    <li>WhatsApp, email, phone: put it in by hand.</li>
+    <li>Fill in every detail correctly.</li>
+    <li>A decent job description is paramount — the engineer must know exactly what to do.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Quote</h3>
+  <ul>
+    <li>Adam or one of the team quotes it.</li>
+    <li>Accepted-quote notification means it's accepted.</li>
+    <li>Voicemail is not a yes.</li>
+    <li>Built but not sent? Never send. Ask Adam.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Estimated or actual</h3>
+  <ul>
+    <li>The diary note says which it is.</li>
+    <li>Estimated materials: confirm the cost first.</li>
+    <li>Actual price: the job can go ahead.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Go ahead</h3>
+  <ul>
+    <li>Take the deposit.</li>
+    <li>Take the full address: number, street, postcode.</li>
+    <li>Adam orders the materials.</li>
+    <li>Wait for the order and delivery date — you're tagged once the materials are ordered.</li>
+  </ul>
+  </div>
+  </div>
+  <div class="col">
+  <div class="blk">
+  <h3>Book it</h3>
+  <ul>
+    <li>Ring the customer and book the job in.</li>
+    <li>Give them an AM or PM slot.</li>
+    <li>They get a text when the engineer's on the way.</li>
+    <li>Right engineer for the job type.</li>
+    <li>Never book over a block, holiday or leave.</li>
+    <li>Tag the engineer and tell them about the job.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Top of the job description</h3>
+  <ul>
+    <li>Parts update: ordered, and where to — which branch, or the customer's property.</li>
+    <li>Requested time slot, in CAPITALS, next to it.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Specific time</h3>
+  <ul>
+    <li>Tell them we will try. All jobs are AM or PM.</li>
+    <li>Place it where that time falls in the engineer's day.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>After booking</h3>
+  <ul>
+    <li>Not in the diary? Don't say it's booked.</li>
+    <li>Job moved? Ring the customer the same day.</li>
+    <li>Parts late? Chase the supplier, tell Adam.</li>
+    <li>Not sure? Ask Adam. Wait for the answer.</li>
+  </ul>
+  </div>
+  </div>
+  </div>
+</div></div>
+
+<div class="section sec4"><div class="card"><img class="pglogo" src="images/ygh-logo.png" alt="Yorkshire Green Heating logo">
+  <!-- SECTION 4 approved 15 Dec 2026; lines merged 16 Dec. Do not reword without his say. -->
+  <h2><span class="n">4.</span>End-of-day checklist</h2>
+  <ul>
+    <li>The handover. Nothing left for the morning to find.</li>
+  </ul>
+  <div class="cols">
+  <div class="col">
+  <div class="blk">
+  <h3>Today's jobs — before 4pm</h3>
+  <ul>
+    <li>Every job is in Completed status.</li>
+    <li>Payment taken on every job.</li>
+    <li>Check every engineer's jobs before four o'clock, while the engineer is still in.</li>
+    <li>Anything unclear, confirm it with the engineer.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Tomorrow's diary</h3>
+  <ul>
+    <li>A quick glance — it should already be booked in correctly.</li>
+  </ul>
+  </div>
+  </div>
+  <div class="col">
+  <div class="blk">
+  <h3>Customers</h3>
+  <ul>
+    <li>Reaching back out to customers is paramount.</li>
+    <li>Everyone who reached us today is called back.</li>
+    <li>No answer? Text or email.</li>
+    <li>One line on the job: spoke, or no answer.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Next 48 hours</h3>
+  <ul>
+    <li>All parts are ordered for the next 48 hours.</li>
+    <li>Check the bookings a day or two out that you haven't already checked.</li>
+  </ul>
+  </div>
+  </div>
+  </div>
+</div></div>
+
+<div class="section sec5"><div class="card"><img class="pglogo" src="images/ygh-logo.png" alt="Yorkshire Green Heating logo">
+  <!-- SECTION 5 approved 15 Dec 2026; lines merged 16 Dec. Do not reword without his say. -->
+  <h2><span class="n">5.</span>Phone &amp; customer rules</h2>
+  <ul>
+    <li>The phone comes first.</li>
+    <li>Unsure about something on a job? Ring the customer. Double check. Never guess.</li>
+  </ul>
+  <div class="cols">
+  <div class="col">
+  <div class="blk">
+  <h3>Your shift</h3>
+  <ul>
+    <li>At your desk, ready, at start time.</li>
+    <li>Running late? Message Adam first, then the other admin for cover.</li>
+    <li>The hours go to whoever covers.</li>
+    <li>Sick, or any issue: you cover each other's shift.</li>
+    <li>Phone on, sound on, all shift.</li>
+    <li>Read every message before you clear it. Check it against the call logs.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Everything in the job</h3>
+  <ul>
+    <li>Nothing kept on your own computer.</li>
+    <li>Notes go in the job, where everyone can see and anyone can pick it up.</li>
+    <li>Not updated? A job gets done twice, or left open.</li>
+    <li>One thing at a time: do it, update the job card, then move on.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>On the phone</h3>
+  <ul>
+    <li>Be in that customer's job card — no other job, no emails, while they talk.</li>
+    <li>Listen to the customer properly.</li>
+    <li>The phone line records most things. Key details still go in the job card.</li>
+  </ul>
+  </div>
+  </div>
+  <div class="col">
+  <div class="blk">
+  <h3>Ringing the customer</h3>
+  <ul>
+    <li>Tell them which engineer is coming, and roughly what time.</li>
+    <li>All-day job: arrives between 8 and 9am.</li>
+    <li>Otherwise an AM or PM slot, up to four hours.</li>
+    <li>They get a text when the engineer's on the way.</li>
+    <li>Not sure? "I'll find out and call you back." Then call them back.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>What the customer asks for</h3>
+  <ul>
+    <li>Every request goes in the job notes, same day: time of day, named engineer, access, parking.</li>
+    <li>Asks for Adam? Offer his next free slot. Won't wait? Offer another engineer.</li>
+    <li>Know which engineer does which type of job — no scrambling, you know it on the call.</li>
+    <li>Say nothing else about who works here.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Money and manner</h3>
+  <ul>
+    <li>No discount or refund without Adam's say-so.</li>
+    <li>Warm and calm. Comfort first.</li>
+    <li>Never pressure a customer.</li>
+  </ul>
+  </div>
+  </div>
+  </div>
+</div></div>
+
+<div class="section sec6"><div class="card"><img class="pglogo" src="images/ygh-logo.png" alt="Yorkshire Green Heating logo">
+  <!-- SECTION 6 approved 15 Dec 2026 (no money wording); lines merged 16 Dec. Do not reword without his say. -->
+  <h2><span class="n">6.</span>When unsure, ask</h2>
+  <ul>
+    <li>Not sure? Ask. Don't second-guess. Never guess.</li>
+    <li>Guesses have cost us thousands. Take extra care on large jobs.</li>
+  </ul>
+  <div class="cols">
+  <div class="col">
+  <div class="blk">
+  <h3>How to ask</h3>
+  <ul>
+    <li>Ask in the job, tag Adam, then wait for the answer.</li>
+    <li>Checking a detail on the job? Ring the customer.</li>
+    <li>Something gone wrong? Tell Adam straight away.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Use AI to help</h3>
+  <ul>
+    <li>Use Claude, or any AI.</li>
+    <li>Tell it: "Act as a gas engineer" — or a technical plumber. Ask how they would do it.</li>
+    <li>Tell it your first language. It explains the English in your language.</li>
+    <li>Still unsure? Ask Adam.</li>
+  </ul>
+  </div>
+  </div>
+  <div class="col">
+  <div class="blk">
+  <h3>Urgent</h3>
+  <ul>
+    <li>Truly urgent? WhatsApp or ring Adam.</li>
+    <li>He's driving, or on a job. In the van, he can answer. On a job, his mind is on that job.</li>
+    <li>Not urgent? Tag him in the job.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Emails</h3>
+  <ul>
+    <li>Updates and new procedures come by email.</li>
+    <li>Check your email every day. Reply to every one, however busy.</li>
+    <li>Your reply says: read and understood.</li>
+    <li>Don't understand it? Reply and ask.</li>
+    <li>No reply? We still take it as read.</li>
+    <li>Made a mistake from an unread email? You share the responsibility for it.</li>
+    <li>Mistakes cost the business and the team.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Speak up</h3>
+  <ul>
+    <li>Too much on? Say so.</li>
+    <li>Too busy to read the emails? Say so.</li>
+    <li>Always speak up.</li>
+  </ul>
+  </div>
+  </div>
+  </div>
+</div></div>
+
+<div class="section sec7"><div class="card"><img class="pglogo" src="images/ygh-logo.png" alt="Yorkshire Green Heating logo">
+  <!-- SECTION 7: Adam's 15 Dec voice redo + ZONES / postcodes / map (16 Dec, 'zones look brilliant'); lines merged 16 Dec. Zone prices and postcodes untouched. Do not reword without his say. -->
+  <h2><span class="n">7.</span>Standing rules</h2>
+  <ul>
+    <li>The running list. Read it at the start of every week. New rules get added here.</li>
+  </ul>
+  <div class="cols">
+  <div class="col">
+  <div class="blk">
+  <h3>Right job, right place</h3>
+  <ul>
+    <li>One customer can have two addresses. Open the job. Match the address.</li>
+    <li>Job moves engineer? The hours stay the same.</li>
+    <li>Gas or solid fuel? The engineer holds the ticket.</li>
+    <li>Notes say who attends? That's who attends.</li>
+    <li>Never fill Adam's last slot without asking.</li>
+    <li>Job not finished? Find out why before rebooking.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>A day that pays</h3>
+  <ul>
+    <li>A full diary is not the only goal — a profitable day is the goal too.</li>
+    <li>Check travel before you book. No need to check prices.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Zones</h3>
+  <ul>
+    <li>A zone is the drive time from the office in Doncaster.</li>
+    <li>GREEN: up to 30 minutes. Book as normal. Visit £120. Same or next day £150.</li>
+    <li>AMBER: 31 to 44 minutes. Visit £135. Same or next day £175.</li>
+    <li>RED: 45 minutes or more, or not on the list. Visit £150. Same day £200. Check with Adam first.</li>
+    <li>Checkatrade jobs: the zone is on the job note.</li>
+    <li>Any other job: look the postcode up on the zone list.</li>
+    <li>Some postcodes are split. Confirm the town first.</li>
+    <li>Bathroom, new boiler, big job: no visit price. Survey. Tag Adam.</li>
+    <li>Most engineers keep to GREEN, the 30-minute rule.</li>
+    <li>Over 30 minutes, or out of area? It goes to the out-of-area engineer — usually Adam.</li>
+  </ul>
+  </div>
+  </div>
+  <div class="col">
+  <div class="blk">
+  <h3>Zone postcodes</h3>
+  <ul>
+    <li>Use the first part of the postcode.</li>
+    <li><strong>GREEN</strong>: DN1 to DN12.</li>
+    <li>GREEN: S9, S13, S20, S25, S26, S60, S62, S63, S64, S65, S66, S72, S73, S74, S81.</li>
+    <li>GREEN: WF7, WF8, WF9, WF11.</li>
+    <li><strong>AMBER</strong>: DN14, DN15, DN16, DN17, DN21, DN22.</li>
+    <li>AMBER: S1, S2, S3, S4, S5, S8, S11, S12, S14, S21, S35, S43, S44, S61, S70, S71, S75, S80.</li>
+    <li>AMBER: WF3, WF4, WF6, WF10.</li>
+    <li>AMBER: LS10, LS25, LS26, NG20, NG22, YO8.</li>
+    <li><strong>RED</strong>: S6, S7, S10, S17, S18, S36, S41.</li>
+    <li>RED: WF1, WF2, WF5, WF12.</li>
+    <li>RED: DN20, HD8, HU15, LN1, LS15, YO19.</li>
+    <li>Not on this list? It is RED. The map is on the next page.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Gas safety checks, partnered clients</h3>
+  <ul>
+    <li>Usually on a discount. Another engineer goes? Usually no profit.</li>
+    <li>Give them to Adam — quick and easy for him.</li>
+    <li>Anyone else is the last resort.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>New customers</h3>
+  <ul>
+    <li>New customers go to the other engineers — that's where we make a profit.</li>
+  </ul>
+  </div>
+  <div class="blk">
+  <h3>Money</h3>
+  <ul>
+    <li>Check stage and balance before a payment template.</li>
+    <li>Nothing owing? Nothing sent.</li>
+  </ul>
+  </div>
+  </div>
+  </div>
+  <p class="lesson-note">Last updated: 16 December 2026.</p>
+</div></div>
+
+<div class="lastpage">
+<div class="section mappage"><div class="card" style="text-align:center;"><img class="pglogo" src="images/ygh-logo.png" alt="Yorkshire Green Heating logo">
+  <h2 style="text-align:left;">Zone map</h2>
+  <img src="images/ygh-zone-map.png" alt="Map of YGH zones by postcode: GREEN, AMBER and RED" style="width:100%;max-width:640px;height:auto;">
+</div></div>
+
+<footer>
+  <div class="mantra">CHECK FIRST. BOOK SECOND. WHEN UNSURE, ASK.</div>
+  <p class="small">The work is the vehicle; the person is the point.<br>
+  Yorkshire Green Heating Ltd · 3 Cavendish Court, South Parade, Doncaster DN1 2DJ · 01302 963007 · info@yorkshiregreenheating.com · Gas Safe Reg 638592</p>
+</footer>
+</div>
+
+</body>
+</html>
